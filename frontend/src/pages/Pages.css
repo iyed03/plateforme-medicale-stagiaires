@@ -1,0 +1,712 @@
+.page-container {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.page-header {
+  margin-bottom: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.page-header h1 {
+  margin: 0;
+  color: #333;
+}
+
+.page-header p {
+  color: #666;
+  margin-top: 0.5rem;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.stat-card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.stat-card h3 {
+  margin: 0 0 1rem 0;
+  color: #333;
+}
+
+.stat-number {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #667eea;
+  margin: 0.5rem 0;
+}
+
+.stat-card small {
+  color: #999;
+}
+
+.dashboard-section {
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.dashboard-section h2 {
+  margin-top: 0;
+  color: #333;
+}
+
+.quick-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.quick-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.quick-link:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.quick-link span:first-child {
+  font-size: 2rem;
+}
+
+.quick-link span:last-child {
+  font-weight: 500;
+}
+
+/* Common page styles */
+.content-wrapper {
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #333;
+  font-weight: 500;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.button-group {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.btn {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.btn-primary {
+  background-color: #667eea;
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #764ba2;
+}
+
+.btn-danger {
+  background-color: #e74c3c;
+  color: white;
+}
+
+.btn-danger:hover {
+  background-color: #c0392b;
+}
+
+.btn-secondary {
+  background-color: #95a5a6;
+  color: white;
+}
+
+.btn-secondary:hover {
+  background-color: #7f8c8d;
+}
+
+.btn-info {
+  background-color: #007bff;
+  color: white;
+}
+
+.btn-info:hover {
+  background-color: #0056b3;
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table thead {
+  background-color: #f5f5f5;
+}
+
+table th,
+table td {
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+table tbody tr:hover {
+  background-color: #f9f9f9;
+}
+
+/* Improved table visuals for Patients management */
+.table-container table th {
+  font-weight: 700;
+  color: #333;
+  text-transform: none;
+  font-size: 0.95rem;
+}
+
+.table-container table td {
+  vertical-align: middle;
+  font-size: 0.95rem;
+  color: #444;
+}
+
+.table-container table tbody tr:nth-child(even) {
+  background-color: #fbfbfb;
+}
+
+.table-toolbar input[type="text"] {
+  border: 1px solid #e6e6e6;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+.table-toolbar select {
+  border: 1px solid #e6e6e6;
+  border-radius: 6px;
+}
+
+/* Icon buttons in the actions column */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.08s;
+}
+
+.icon-btn:hover {
+  background: #f2f6ff;
+  transform: translateY(-1px);
+}
+
+.icon-btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(102,126,234,0.12);
+}
+
+.icon-btn[title="Supprimer"] {
+  background: #fff5f5;
+  border-color: #f5c6cb;
+}
+
+.icon-btn[title="Supprimer"]:hover {
+  background: #ffecec;
+}
+
+/* Make the table header sticky on large screens */
+@media (min-width: 800px) {
+  .table-container table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.5);
+}
+
+.modal.active {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background-color: white;
+  padding: 2rem;
+  border-radius: 8px;
+  max-width: 600px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.modal-header h2 {
+  margin: 0;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #999;
+}
+
+.close-btn:hover {
+  color: #333;
+}
+
+.success-message {
+  background-color: #d4edda;
+  color: #155724;
+  padding: 1rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+  border-left: 4px solid #28a745;
+}
+
+.error-message {
+  background-color: #fee;
+  color: #c33;
+  padding: 1rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+  border-left: 4px solid #c33;
+}
+
+.loading {
+  text-align: center;
+  padding: 2rem;
+  color: #999;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 2rem;
+  color: #999;
+}
+
+/* Modal fiche cardiovasculaire (page Patients) */
+.patient-cardiac-modal.modal {
+  z-index: 1100;
+}
+
+.patient-cardiac-modal__content {
+  max-width: 640px;
+  border-top: 4px solid #c0392b;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+
+.patient-cardiac-modal__header h2 {
+  color: #1a1a1a;
+  font-size: 1.35rem;
+}
+
+.patient-cardiac-modal__subtitle {
+  margin: 0.35rem 0 0 0;
+  color: #666;
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.patient-cardiac-modal__identity h3 {
+  margin: 0 0 0.75rem 0;
+  color: #333;
+  font-size: 1.15rem;
+}
+
+.patient-cardiac-modal__meta {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 0.5rem 1.5rem;
+  font-size: 0.95rem;
+}
+
+.patient-cardiac-modal__meta li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.patient-cardiac-modal__meta li span {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #888;
+  font-weight: 600;
+}
+
+.patient-cardiac-modal__section {
+  margin-top: 1.25rem;
+}
+
+.patient-cardiac-modal__section h4 {
+  margin: 0 0 0.5rem 0;
+  color: #c0392b;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.patient-cardiac-modal__section--state {
+  background: #fdf6f5;
+  border: 1px solid #f5d4cf;
+  border-radius: 8px;
+  padding: 1rem 1.1rem;
+}
+
+.patient-cardiac-modal__state-text {
+  margin: 0;
+  color: #333;
+  line-height: 1.55;
+  font-size: 0.95rem;
+}
+
+.patient-cardiac-modal__block {
+  margin: 0;
+  color: #444;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  font-size: 0.95rem;
+}
+
+.patient-cardiac-modal__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 600px) {
+  .patient-cardiac-modal__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.patient-cardiac-modal__footer {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.report-detail-modal__content {
+  max-width: 700px;
+}
+
+.report-detail-modal__title-line {
+  margin: 0 0 0.5rem 0;
+  color: #333;
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+.report-detail-modal__meta {
+  list-style: none;
+  margin: 0 0 1rem 0;
+  padding: 0.75rem 0 1rem 0;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  font-size: 0.95rem;
+}
+
+.report-detail-modal__meta li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+/* Tasks Page Styles */
+.tasks-history-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+.tasks-history-table thead {
+  background-color: #f5f5f5;
+}
+
+.tasks-history-table th {
+  font-weight: 700;
+  color: #333;
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 2px solid #ddd;
+  font-size: 0.95rem;
+}
+
+.tasks-history-table td {
+  padding: 1rem;
+  border-bottom: 1px solid #ddd;
+  vertical-align: middle;
+  color: #444;
+  font-size: 0.95rem;
+}
+
+.tasks-history-table tbody tr:hover {
+  background-color: #f9f9f9;
+}
+
+.tasks-history-table tbody tr:nth-child(even) {
+  background-color: #fbfbfb;
+}
+
+.id-cell {
+  font-weight: 600;
+  color: #667eea;
+  width: 60px;
+}
+
+.title-cell {
+  font-weight: 500;
+  max-width: 300px;
+  word-break: break-word;
+}
+
+.assignee-cell {
+  color: #666;
+}
+
+.priority-cell {
+  font-weight: 500;
+  text-align: center;
+}
+
+.status-cell {
+  font-weight: 500;
+  text-align: center;
+}
+
+.date-cell {
+  color: #888;
+  font-size: 0.9rem;
+}
+
+.created-cell {
+  color: #999;
+  font-size: 0.9rem;
+}
+
+/* Stagiaires Summary Table */
+.stagiaires-summary-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+.stagiaires-summary-table thead {
+  background-color: #f5f5f5;
+}
+
+.stagiaires-summary-table th {
+  font-weight: 700;
+  color: #333;
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 2px solid #ddd;
+  font-size: 0.95rem;
+}
+
+.stagiaires-summary-table td {
+  padding: 1rem;
+  border-bottom: 1px solid #ddd;
+  vertical-align: middle;
+  color: #444;
+  font-size: 0.95rem;
+}
+
+.stagiaires-summary-table tbody tr:hover {
+  background-color: #f9f9f9;
+}
+
+.stagiaires-summary-table tbody tr:nth-child(even) {
+  background-color: #fbfbfb;
+}
+
+.name-cell {
+  font-weight: 600;
+  color: #333;
+}
+
+.email-cell {
+  color: #666;
+  font-size: 0.9rem;
+  word-break: break-all;
+}
+
+.specialty-cell {
+  color: #667eea;
+  font-weight: 500;
+}
+
+.count-cell {
+  text-align: center;
+  font-weight: 600;
+  color: #333;
+}
+
+.progress-cell {
+  text-align: center;
+  font-weight: 500;
+  color: #28a745;
+}
+
+/* Dashboard Section Spacing */
+.dashboard-section + .dashboard-section {
+  margin-top: 2rem;
+}
+
+/* Notes History Table Styles */
+.notes-history-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+.notes-history-table thead {
+  background-color: #f5f5f5;
+}
+
+.notes-history-table th {
+  font-weight: 700;
+  color: #333;
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 2px solid #ddd;
+  font-size: 0.95rem;
+}
+
+.notes-history-table td {
+  padding: 1rem;
+  border-bottom: 1px solid #ddd;
+  vertical-align: middle;
+  color: #444;
+  font-size: 0.95rem;
+}
+
+.notes-history-table tbody tr:hover {
+  background-color: #f9f9f9;
+}
+
+.notes-history-table tbody tr:nth-child(even) {
+  background-color: #fbfbfb;
+}
+
+/* Reports History Table Styles */
+.reports-history-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+.reports-history-table thead {
+  background-color: #f5f5f5;
+}
+
+.reports-history-table th {
+  font-weight: 700;
+  color: #333;
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 2px solid #ddd;
+  font-size: 0.95rem;
+}
+
+.reports-history-table td {
+  padding: 1rem;
+  border-bottom: 1px solid #ddd;
+  vertical-align: middle;
+  color: #444;
+  font-size: 0.95rem;
+}
+
+.reports-history-table tbody tr:hover {
+  background-color: #f9f9f9;
+}
+
+.reports-history-table tbody tr:nth-child(even) {
+  background-color: #fbfbfb;
+}
