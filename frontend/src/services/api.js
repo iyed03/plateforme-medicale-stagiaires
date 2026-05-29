@@ -96,13 +96,11 @@ export const forumService = {
   deleteDirectMessage: (id) => api.delete(`/forum/direct-messages/${id}`),
 };
 
-// Chatbot Services
+// Chatbot Services (général, sans base de données)
 export const chatbotService = {
-  createConversation: () => api.post('/chatbot/conversations'),
-  getConversations: () => api.get('/chatbot/conversations'),
-  getMessages: (conversationId) => api.get(`/chatbot/conversations/${conversationId}/messages`),
-  sendMessage: (conversationId, message) =>
-    api.post(`/chatbot/conversations/${conversationId}/messages`, { message }),
+  getStatus: () => api.get('/chatbot/status'),
+  ask: (message, history = []) =>
+    api.post('/chatbot/ask', { message, history }),
 };
 
 // Note Services

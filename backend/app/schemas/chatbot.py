@@ -1,24 +1,17 @@
-from pydantic import BaseModel
-from typing import Optional
-from datetime import datetime
+from pydantic import BaseModel, Field
+from typing import List, Literal
 
-class ChatbotMessageCreate(BaseModel):
-    message: str
 
-class ChatbotMessageResponse(BaseModel):
-    id: int
-    sender: str
-    message: str
-    created_at: datetime
+class ChatHistoryItem(BaseModel):
+    role: Literal["user", "assistant"]
+    content: str
 
-    class Config:
-        from_attributes = True
 
-class ChatbotConversationResponse(BaseModel):
-    id: int
-    topic: Optional[str]
-    created_at: datetime
+class ChatAskRequest(BaseModel):
+    message: str = Field(..., min_length=1, max_length=4000)
+    history: List[ChatHistoryItem] = Field(default_factory=list)
 
-    class Config:
-        from_attributes = True
 
+class ChatAskResponse(BaseModel):
+    reply: str
+    ai_enabled: bool
