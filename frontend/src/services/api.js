@@ -15,6 +15,25 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
+// Session expirée ou token invalide -> déconnexion automatique
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response?.status === 401) {
+      const url = error.config?.url || '';
+      const isAuthRequest = url.includes('/auth/login') || url.includes('/auth/register');
+      if (!isAuthRequest) {
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+        if (window.location.pathname !== '/login' && window.location.pathname !== '/register') {
+          window.location.href = '/login';
+        }
+      }
+    }
+    return Promise.reject(error);
+  }
+);
+
 // Auth Services
 export const authService = {
   register: (
@@ -96,11 +115,21 @@ export const forumService = {
   deleteDirectMessage: (id) => api.delete(`/forum/direct-messages/${id}`),
 };
 
-// Chatbot Services (général, sans base de données)
+// Chatbot (RAG : réponses basées sur documents .txt / .md)
 export const chatbotService = {
   getStatus: () => api.get('/chatbot/status'),
   ask: (message, history = []) =>
     api.post('/chatbot/ask', { message, history }),
+  listDocuments: () => api.get('/chatbot/documents'),
+  uploadDocument: (file) => {
+    const formData = new FormData();
+    formData.append('file', file);
+    return api.post('/chatbot/documents', formData, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+    });
+  },
+  deleteDocument: (filename) =>
+    api.delete(`/chatbot/documents/${encodeURIComponent(filename)}`),
 };
 
 // Note Services

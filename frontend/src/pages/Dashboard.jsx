@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react';
-import { authService, supervisorService } from '../services/api';
+import {
+  patientService,
+  reportService,
+  taskService,
+} from '../services/api';
 import StagiairesManagementTable from '../components/StagiairesManagementTable';
-import CreateTaskForm from '../components/CreateTaskForm';
 import './Pages.css';
 
 export default function Dashboard({ user }) {
@@ -10,35 +13,47 @@ export default function Dashboard({ user }) {
     reports: 0,
     tasks: 0,
   });
-  const [supervisedStagiaires, setSupervisedStagiaires] = useState([]);
-  const [refreshKey, setRefreshKey] = useState(0);
+  const [statsLoading, setStatsLoading] = useState(true);
+
+  const isMedecin = user?.role === 'supervisor' || user?.role === 'medecin';
 
   useEffect(() => {
-    // Charger les stats depuis l'API
-    setStats({
-      patients: 5,
-      reports: 12,
-      tasks: 3,
-    });
+    loadStats();
+  }, [user, isMedecin]);
 
-    // Charger les stagiaires supervisés si le médecin
-    if (user?.role === 'supervisor' || user?.role === 'medecin') {
-      loadStagiaires();
-    }
-  }, [user, refreshKey]);
-
-  const loadStagiaires = async () => {
+  const loadStats = async () => {
+    setStatsLoading(true);
     try {
-      const response = await supervisorService.getStagiairesFullList();
-      const data = Array.isArray(response) ? response : (response.data || []);
-      setSupervisedStagiaires(data);
-    } catch (error) {
-      console.error('Erreur lors du chargement des stagiaires:', error);
-    }
-  };
+      const [patientsRes, reportsRes] = await Promise.all([
+        patientService.getAll(),
+        reportService.getAll(),
+      ]);
 
-  const handleTaskCreated = () => {
-    loadStagiaires();
+      const patients = patientsRes.data || [];
+      const reports = reportsRes.data || [];
+
+      let tasksCount = 0;
+      if (isMedecin) {
+        const tasksRes = await taskService.getAll();
+        const tasks = tasksRes.data || [];
+        tasksCount = tasks.filter(
+          (t) => Number(t.created_by) === Number(user.id)
+        ).length;
+      } else {
+        const tasksRes = await taskService.getMyTasks();
+        tasksCount = (tasksRes.data || []).length;
+      }
+
+      setStats({
+        patients: patients.length,
+        reports: reports.length,
+        tasks: tasksCount,
+      });
+    } catch (error) {
+      console.error('Erreur lors du chargement des statistiques:', error);
+    } finally {
+      setStatsLoading(false);
+    }
   };
 
   return (
@@ -51,18 +66,18 @@ export default function Dashboard({ user }) {
       <div className="stats-grid">
         <div className="stat-card">
           <h3>👥 Patients</h3>
-          <p className="stat-number">{stats.patients}</p>
-          <small>Patients gérés</small>
+          <p className="stat-number">{statsLoading ? '…' : stats.patients}</p>
+          <small>Patients enregistrés</small>
         </div>
         <div className="stat-card">
           <h3>📋 Rapports</h3>
-          <p className="stat-number">{stats.reports}</p>
-          <small>Rapports créés</small>
+          <p className="stat-number">{statsLoading ? '…' : stats.reports}</p>
+          <small>{isMedecin ? 'Rapports créés' : 'Mes rapports'}</small>
         </div>
         <div className="stat-card">
           <h3>✅ Tâches</h3>
-          <p className="stat-number">{stats.tasks}</p>
-          <small>Tâches assignées</small>
+          <p className="stat-number">{statsLoading ? '…' : stats.tasks}</p>
+          <small>{isMedecin ? 'Tâches que j\'ai assignées' : 'Tâches assignées'}</small>
         </div>
       </div>
 
@@ -88,20 +103,10 @@ export default function Dashboard({ user }) {
         </div>
       </div>
 
-      {(user?.role === 'supervisor' || user?.role === 'medecin') && (
-        <>
-          <div className="dashboard-section">
-            <h2>📋 Gérer les tâches</h2>
-            <CreateTaskForm
-              onTaskCreated={handleTaskCreated}
-              stagiaires={supervisedStagiaires}
-            />
-          </div>
-
-          <div className="dashboard-section">
-            <StagiairesManagementTable />
-          </div>
-        </>
+      {isMedecin && (
+        <div className="dashboard-section">
+          <StagiairesManagementTable />
+        </div>
       )}
     </div>
   );

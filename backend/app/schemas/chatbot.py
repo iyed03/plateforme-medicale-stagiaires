@@ -1,5 +1,5 @@
 from pydantic import BaseModel, Field
-from typing import List, Literal
+from typing import List, Literal, Optional
 
 
 class ChatHistoryItem(BaseModel):
@@ -15,3 +15,10 @@ class ChatAskRequest(BaseModel):
 class ChatAskResponse(BaseModel):
     reply: str
     ai_enabled: bool
+    rag_enabled: bool = False
+    sources: List[str] = Field(default_factory=list)
+
+
+class DocumentInfo(BaseModel):
+    filename: str
+    size_bytes: int

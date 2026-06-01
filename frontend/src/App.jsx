@@ -1,6 +1,7 @@
 import './App.css';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
+import { authService } from './services/api';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import Dashboard from './pages/Dashboard';
@@ -16,24 +17,52 @@ import Navbar from './components/Navbar';
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [user, setUser] = useState(null);
+  const [authLoading, setAuthLoading] = useState(true);
 
   useEffect(() => {
-    const token = localStorage.getItem('token');
-    const storedUser = localStorage.getItem('user');
-    if (token && storedUser) {
-      setIsAuthenticated(true);
-      setUser(JSON.parse(storedUser));
-    }
-  }, []);
+    const validateSession = async () => {
+      const token = localStorage.getItem('token');
+      if (!token) {
+        setAuthLoading(false);
+        return;
+      }
 
-  return (
-    <Router>
-      {isAuthenticated && <Navbar user={user} onLogout={() => {
+      try {
+        const response = await authService.getCurrentUser();
+        setIsAuthenticated(true);
+        setUser(response.data);
+        localStorage.setItem('user', JSON.stringify(response.data));
+      } catch {
         localStorage.removeItem('token');
         localStorage.removeItem('user');
         setIsAuthenticated(false);
         setUser(null);
-      }} />}
+      } finally {
+        setAuthLoading(false);
+      }
+    };
+
+    validateSession();
+  }, []);
+
+  const handleLogout = () => {
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+    setIsAuthenticated(false);
+    setUser(null);
+  };
+
+  if (authLoading) {
+    return (
+      <div className="page-container">
+        <div className="loading">Chargement...</div>
+      </div>
+    );
+  }
+
+  return (
+    <Router>
+      {isAuthenticated && <Navbar user={user} onLogout={handleLogout} />}
       
       <Routes>
         <Route 
